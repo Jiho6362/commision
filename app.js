@@ -35,9 +35,9 @@
   var options = price.options || [];
   var apply = C.apply || {};
   var fields = apply.fields || [];
-  // 판매 모델이 없으면 신청 양식에서도 공용 모델 관련 항목을 숨김
+  // 판매 모델이 없으면 신청 양식에서도 판매 모델 관련 항목을 숨김
   if (!models.length) {
-    var sharedLabel = shared.label || '공용 모델';
+    var sharedLabel = shared.label || '판매 모델';
     fields = fields.filter(function (f) { return f.key !== 'sharedModel'; }).map(function (f) {
       return f.options ? Object.assign({}, f, { options: f.options.filter(function (o) { return o !== sharedLabel; }) }) : f;
     });
@@ -155,14 +155,14 @@
       ? '<ul class="notice">' + price.notices.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>'
       : '');
 
-  // Price 소제목 (공용 모델 / 오리지널 모델)
+  // Price 소제목 (판매 모델 / 오리지널 모델)
   function psub(label, title, intro) {
     return '<div class="psub"><span class="psub-label">' + esc(label) + '</span>' +
       '<h3 class="psub-title serif">' + esc(title) + '</h3>' +
       (intro ? '<p class="psub-intro pre">' + esc(intro) + '</p>' : '') + '</div>';
   }
 
-  // 공용 모델의 작업된 타입과 타입별 가격. tiers: [{ type, price }]
+  // 판매 모델의 작업된 타입과 타입별 가격. tiers: [{ type, price }]
   function tiersOf(m) {
     if (m.tiers && m.tiers.length) return m.tiers;
     var names = m.types && m.types.length ? m.types : options.map(function (o) { return o.name; }).filter(function (n) { return n !== 'Wallpaper'; });
@@ -177,7 +177,7 @@
     return ps[0].text + (ps.length > 1 || tiersOf(m).length > 1 ? '~' : '');
   }
 
-  // 공용 모델(미리 만들어 둔 판매 모델): 있을 때만 표시
+  // 판매 모델(미리 만들어 둔 판매 모델): 있을 때만 표시
   var statusClass = function (st) { return st === '판매완료' ? 'sold' : st === '예약중' ? 'hold' : 'sale'; };
   var sharedHtml = '<div class="collab shop-row"><button type="button" class="collab-nav prev" aria-label="이전">‹</button>' +
     '<div class="collab-track">' + (models.length ? '' : [0, 1, 2].map(function () {
@@ -195,7 +195,7 @@
     }).join('') + '</div><button type="button" class="collab-nav next" aria-label="다음">›</button></div>';
 
   html += '<section class="section" id="price"><h2 class="title serif">Price</h2>' +
-    psub('READY-MADE', shared.label || '공용 모델', shared.intro) + sharedHtml +
+    psub('READY-MADE', shared.label || '판매 모델', shared.intro) + sharedHtml +
     psub('CUSTOM', price.label || '오리지널 모델', price.intro) + originalHtml +
     '</section>';
 
@@ -423,7 +423,7 @@
   });
   showWorks();
 
-  // 옆으로 넘기는 줄(Collaboration, 공용 모델) 화살표: 한 화면만큼 넘기고, 끝에 닿으면 비활성
+  // 옆으로 넘기는 줄(Collaboration, 판매 모델) 화살표: 한 화면만큼 넘기고, 끝에 닿으면 비활성
   app.querySelectorAll('.collab').forEach(function (box) {
     var track = box.querySelector('.collab-track');
     var prev = box.querySelector('.collab-nav.prev');
@@ -441,7 +441,7 @@
     updateNav();
   });
 
-  // 공용 모델 상세 창: 왼쪽 사진/영상, 오른쪽 크레딧·가격·신청
+  // 판매 모델 상세 창: 왼쪽 사진/영상, 오른쪽 크레딧·가격·신청
   var shop = document.getElementById('shop');
   var shopVideo = document.getElementById('shop-video');
   var shopModel = null;
@@ -548,9 +548,9 @@
     document.getElementById('shop-thumbs').addEventListener('click', function (e) {
       if (e.target.tagName === 'IMG') shopPhoto(e.target.getAttribute('src'));
     });
-    // 신청하기: 신청 옵션에서 '공용 모델'을 고르고, 모델 이름 칸을 채운 뒤 양식으로 이동
+    // 신청하기: 신청 옵션에서 '판매 모델'을 고르고, 모델 이름 칸을 채운 뒤 양식으로 이동
     document.getElementById('shop-apply').addEventListener('click', function () {
-      var label = shared.label || '공용 모델';
+      var label = shared.label || '판매 모델';
       var opt = Array.prototype.filter.call(app.querySelectorAll('.apply-opt'), function (b) {
         return b.getAttribute('data-v') === label;
       })[0];

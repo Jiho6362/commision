@@ -160,7 +160,7 @@
     data.about = data.about || {};
     data.works = data.works || [];
     data.collabs = data.collabs || [];
-    data.shared = data.shared || { label: '공용 모델', intro: '', models: [] };
+    data.shared = data.shared || { label: '판매 모델', intro: '', models: [] };
     data.shared.models = data.shared.models || [];
     loadedSha = f.sha;
     sortWorks();
@@ -275,8 +275,8 @@
     } else if (tab === 'shared') {
       var sh = data.shared;
       h = '<div class="adm-item profile" style="grid-template-columns:1fr"><div class="adm-fields">' +
-        field('공용 모델 탭 안내 문구', 'shared.intro', sh.intro, 'textarea') + '</div></div>' +
-        '<p class="adm-help" style="margin-top:14px">판매 모델이 없으면 사이트 Price 의 공용 모델 줄에 \'비어있음\' 칸이 보여요. 사진은 여러 장 올릴 수 있고, 첫 번째 사진이 카드 썸네일이 돼요.</p>' +
+        field('판매 모델 탭 안내 문구', 'shared.intro', sh.intro, 'textarea') + '</div></div>' +
+        '<p class="adm-help" style="margin-top:14px">판매 모델이 없으면 사이트 Price 의 판매 모델 줄에 \'비어있음\' 칸이 보여요. 사진은 여러 장 올릴 수 있고, 첫 번째 사진이 카드 썸네일이 돼요.</p>' +
         '<button type="button" class="adm-btn ghost adm-add" data-act="add" data-kind="models">+ 판매 모델 추가</button>' +
         '<div class="adm-list" style="margin-top:12px">' + sh.models.map(function (m, i) {
           var first = (m.images || [])[0];
@@ -403,7 +403,7 @@
     e.target.disabled = false;
   });
 
-  // 공용 모델 타입 목록 (가격표 옵션 중 Wallpaper 제외)
+  // 판매 모델 타입 목록 (가격표 옵션 중 Wallpaper 제외)
   function typeNames() {
     return (data.price && data.price.options || []).map(function (o) { return o.name; }).filter(function (n) { return n !== 'Wallpaper'; });
   }

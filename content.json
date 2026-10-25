@@ -256,13 +256,13 @@
           "Standard",
           "Premium",
           "Wallpaper",
-          "공용 모델"
+          "판매 모델"
         ]
       },
       {
-        "label": "공용 모델 이름",
+        "label": "판매 모델 이름",
         "key": "sharedModel",
-        "placeholder": "공용 모델을 신청할 때만 적어 주세요"
+        "placeholder": "판매 모델을 신청할 때만 적어 주세요"
       },
       {
         "label": "모델 용도",
@@ -291,7 +291,7 @@
     ]
   },
   "shared": {
-    "label": "공용 모델",
+    "label": "판매 모델",
     "intro": "콜라보·공용 일러스트로 미리 만들어 둔 모델이에요. 마음에 드는 모델이 있으면 바로 신청할 수 있어요.",
     "models": [
       {

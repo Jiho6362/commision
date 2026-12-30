@@ -13,58 +13,67 @@
   },
   "works": [
     {
-      "youtube": "https://www.youtube.com/watch?v=q47rMI-Slkw",
-      "title": "초췌한 소하",
-      "category": "Light",
-      "credit": "Illustrated by 하리\nRigged by 4ki"
-    },
-    {
-      "youtube": "https://www.youtube.com/watch?v=zzmy8eCx-O4",
-      "title": "훼시",
-      "category": "Standard",
-      "credit": "Illustrated by 나에\nRigged by 4ki"
-    },
-    {
       "youtube": "https://youtu.be/jAb3EmPmTpc?si=_ou0a8xeaLH3ro1C",
       "title": "ciki",
+      "date": "2026-12-28",
       "category": "Premium",
       "credit": "Illustrated by 이다수\nRigged by 4ki"
     },
     {
       "youtube": "https://youtu.be/gUAjzdKQ_dQ",
       "title": "고로",
+      "date": "2026-12-27",
       "category": "Premium",
       "credit": "Illustrated by 덕숭이\nRigged by 4ki"
     },
     {
+      "youtube": "https://www.youtube.com/watch?v=zzmy8eCx-O4",
+      "title": "훼시",
+      "date": "2026-10-04",
+      "category": "Standard",
+      "credit": "Illustrated by 나에\nRigged by 4ki"
+    },
+    {
+      "youtube": "https://youtu.be/Nw-7MIbBYAo",
+      "title": "류님 신의상 월페이퍼",
+      "date": "2026-10-04",
+      "category": "Wallpaper",
+      "credit": "Illustrated by 광태\nRigged by 4ki"
+    },
+    {
+      "youtube": "https://www.youtube.com/watch?v=Ztj3rAcGkDg",
+      "title": "kiri님 월페이퍼",
+      "date": "2026-10-04",
+      "category": "Wallpaper",
+      "credit": "Illustrated by Haruri\nRigged by 4ki"
+    },
+    {
       "youtube": "https://www.youtube.com/watch?v=i-4U8_7t0Hw",
       "title": "작련",
+      "date": "2026-06-01",
       "category": "Premium",
       "credit": "Illustrated by 수선화\nRigged by 4ki"
     },
     {
       "youtube": "https://www.youtube.com/watch?v=-iiCBIo3N9I",
       "title": "하토",
+      "date": "2026-06-01",
       "category": "Premium",
       "credit": "Illustrated by 259万\nRigged by 4ki"
     },
     {
       "youtube": "https://youtu.be/HLJmKaRxb4E",
       "title": "모두의 아치",
+      "date": "2026-06-01",
       "category": "Premium",
       "credit": "Illustrated by 259万\nRigged by 4ki"
     },
     {
-      "youtube": "https://www.youtube.com/watch?v=Ztj3rAcGkDg",
-      "title": "kiri님 월페이퍼",
-      "category": "Wallpaper",
-      "credit": "Illustrated by Haruri\nRigged by 4ki"
-    },
-    {
-      "youtube": "https://youtu.be/Nw-7MIbBYAo",
-      "title": "류님 신의상 월페이퍼",
-      "category": "Wallpaper",
-      "credit": "Illustrated by 광태\nRigged by 4ki"
+      "youtube": "https://www.youtube.com/watch?v=q47rMI-Slkw",
+      "title": "초췌한 소하",
+      "date": "2026-03-06",
+      "category": "Light",
+      "credit": "Illustrated by 하리\nRigged by 4ki"
     }
   ],
   "collabs": [

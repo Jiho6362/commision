@@ -229,9 +229,9 @@
   }
   function tools(kind, i, len) {
     var noUp = i === 0, noDown = i === len - 1;
-    if (kind === 'works') {   // 포트폴리오는 같은 카테고리 안에서만 이동
-      noUp = noUp || catRank(data.works[i - 1]) !== catRank(data.works[i]);
-      noDown = noDown || catRank(data.works[i + 1]) !== catRank(data.works[i]);
+    if (kind === 'works') {   // 포트폴리오는 같은 날짜 안에서만 이동
+      noUp = noUp || dateKey(data.works[i - 1]) !== dateKey(data.works[i]);
+      noDown = noDown || dateKey(data.works[i + 1]) !== dateKey(data.works[i]);
     }
     return '<div class="adm-tools">' +
       '<button type="button" data-act="up" data-kind="' + kind + '" data-i="' + i + '"' + (noUp ? ' disabled' : '') + '>↑ 위로</button>' +
@@ -258,7 +258,7 @@
         '</div></div>';
     } else if (tab === 'works') {
       var cats = (data.price && data.price.options || []).map(function (o) { return o.name; });
-      h = '<p class="adm-help">작업물은 카테고리 순서(' + esc(cats.join(' → ')) + ')로 자동 정렬돼요. ↑↓ 는 같은 카테고리 안에서 순서를 바꿔요. 유튜브 주소를 비워 두면 \'비어있음\' 칸으로 보여요.</p>' +
+      h = '<p class="adm-help">작업물은 업로드 날짜 최신순으로 자동 정렬돼요. 새 작업물에는 오늘 날짜가 들어가니, 영상을 올린 날이 다르면 바꿔 주세요. ↑↓ 는 날짜가 같은 작업물끼리 순서를 바꿔요. 유튜브 주소를 비워 두면 \'비어있음\' 칸으로 보여요.</p>' +
         '<button type="button" class="adm-btn ghost adm-add" data-act="add" data-kind="works">+ 작업물 추가</button>' +
         '<datalist id="cats">' + cats.map(function (c) { return '<option value="' + esc(c) + '">'; }).join('') + '</datalist>' +
         '<div class="adm-list" style="margin-top:12px">' + data.works.map(function (w, i) {
@@ -267,7 +267,8 @@
             (id ? '<img class="adm-thumb" src="https://img.youtube.com/vi/' + id + '/hqdefault.jpg" alt="">' : '<span class="adm-thumb" style="display:block"></span>') +
             '</div><div class="adm-fields">' +
             field('유튜브 주소', 'works.' + i + '.youtube', w.youtube) +
-            '<div class="adm-row2">' + field('제목', 'works.' + i + '.title', w.title) +
+            field('제목', 'works.' + i + '.title', w.title) +
+            '<div class="adm-row2"><label>업로드 날짜<input type="date" data-path="works.' + i + '.date" value="' + esc(w.date) + '"></label>' +
             '<label>카테고리<input type="text" list="cats" data-path="works.' + i + '.category" value="' + esc(w.category) + '"></label></div>' +
             field('크레딧 (엔터로 줄바꿈)', 'works.' + i + '.credit', w.credit, 'textarea') +
             tools('works', i, data.works.length) + '</div></div>';
@@ -326,15 +327,18 @@
     $('panel').innerHTML = h;
   }
 
-  // 포트폴리오 자동 정렬: 가격표 옵션 순서(Light → Standard → Premium → Wallpaper)대로, 같은 카테고리 안의 순서는 유지
-  function catRank(w) {
-    var order = (data.price && data.price.options || []).map(function (o) { return o.name; });
-    var r = order.indexOf(String(w.category || '').trim());
-    return r < 0 ? order.length : r;
+  // 포트폴리오 자동 정렬: 업로드 날짜 최신순, 같은 날짜 안의 순서는 유지, 날짜가 없으면 맨 앞 (app.js 와 같은 규칙)
+  function dateKey(w) { return w.date || '9999'; }
+  function today() {   // 이 기기 시간 기준 YYYY-MM-DD
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
   }
   function sortWorks() {
     var sorted = data.works.map(function (w, j) { return { w: w, j: j }; })
-      .sort(function (a, b) { return catRank(a.w) - catRank(b.w) || a.j - b.j; })
+      .sort(function (a, b) {
+        var x = dateKey(a.w), y = dateKey(b.w);
+        return x < y ? 1 : x > y ? -1 : a.j - b.j;
+      })
       .map(function (x) { return x.w; });
     data.works.splice.apply(data.works, [0, data.works.length].concat(sorted));
   }
@@ -375,7 +379,7 @@
       delete pending[removed];   // 아직 안 올린 사진이면 올리지 않음
       delete previews[removed];
     } else if (act === 'add') {
-      if (kind === 'works') list.unshift({ youtube: '', title: '', category: '', credit: 'Rigged by 4ki' });
+      if (kind === 'works') { list.unshift({ youtube: '', title: '', date: today(), category: '', credit: 'Rigged by 4ki' }); sortWorks(); }   // 날짜 없는/미래 날짜 작업물이 있으면 그 뒤로 (저장 때 순서가 바뀌어 화면과 어긋나지 않게)
       else if (kind === 'models') list.unshift({ name: '', status: '판매중', youtube: '', video: '', images: [], tiers: typeNames().map(function (t) { return { type: t, price: '가격 미정' }; }), credit: 'Rigged by 4ki' });
       else list.push({ name: '', link: '', role: '', image: '' });
     } else return;
@@ -443,10 +447,10 @@
     setDirty(true);
   });
 
-  // 카테고리 입력을 마치면 제자리로 이동
-  $('panel').addEventListener('change', function (e) {
+  // 날짜 입력을 마치면 제자리로 이동 (change 는 연도를 치는 도중에도 생겨서 focusout 을 씀)
+  $('panel').addEventListener('focusout', function (e) {
     var path = e.target.getAttribute('data-path') || '';
-    if (/^works\.\d+\.category$/.test(path)) { sortWorks(); render(); }
+    if (/^works\.\d+\.date$/.test(path) && e.target.value !== e.target.defaultValue) { sortWorks(); render(); }
   });
 
   // 사진 올리기

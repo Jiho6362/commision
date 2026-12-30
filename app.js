@@ -27,7 +27,11 @@
   }
 
   var about = C.about || {};
-  var works = C.works || [];
+  // 포트폴리오: 업로드 날짜 최신순. 같은 날짜는 적힌 순서 그대로, 날짜가 없으면 맨 앞
+  var works = (C.works || []).slice().sort(function (a, b) {
+    var x = a.date || '9999', y = b.date || '9999';
+    return x < y ? 1 : x > y ? -1 : 0;
+  });
   var price = C.price || {};
   var collabs = C.collabs || [];
   var shared = C.shared || {};
@@ -45,8 +49,10 @@
 
   if (about.name) document.title = about.name + ' | 커미션 안내';
 
-  // 카테고리: 작업물에 적힌 순서대로
-  var cats = [];
+  // 카테고리 버튼: 가격표 옵션 순서대로, 그 밖의 카테고리는 뒤에
+  var cats = options.map(function (o) { return o.name; }).filter(function (n) {
+    return works.some(function (w) { return w.category === n; });
+  });
   works.forEach(function (w) {
     if (w.category && cats.indexOf(w.category) < 0) cats.push(w.category);
   });

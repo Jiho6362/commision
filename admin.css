@@ -11,7 +11,7 @@
 .adm-card h2 { margin: 0; font-size: 18px; color: var(--wine-dark); }
 .adm-login { max-width: 380px; margin: 40px auto; }
 .adm label { display: grid; gap: 6px; font-size: 13px; font-weight: 700; color: var(--wine-dark); }
-.adm input[type=text], .adm input[type=password], .adm input[type=url], .adm textarea, .adm select { width: 100%; padding: 9px 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--text); font: inherit; font-size: 14px; font-weight: 400; }
+.adm input[type=text], .adm input[type=password], .adm input[type=url], .adm input[type=date], .adm textarea, .adm select { width: 100%; padding: 9px 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--text); font: inherit; font-size: 14px; font-weight: 400; }
 .adm textarea { resize: vertical; min-height: 64px; }
 .adm input:focus, .adm textarea:focus, .adm select:focus { outline: none; border-color: var(--gold); }
 .adm-check { display: flex !important; align-items: center; gap: 8px; font-weight: 400 !important; color: var(--sub) !important; }
